@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Pizzeria Brace</title>
-<meta name="claude:search" content="Sito one-page di una pizzeria fittizia con forno a legna: menù completo con prezzi, carrello per l'asporto, scelta dell'orario di ritiro e invio dell'ordine come messaggio WhatsApp. Include orari, indirizzo e illustrazione di un forno a legna con una pizza sulla pala. Stile scuro carbone con rosso pomodoro e verde basilico, simile a un sito di ordini online per ristorante o pizzeria d'asporto.">
+<meta name="claude:search" content="Sito one-page di una pizzeria fittizia con forno a legna: menù completo con prezzi, carrello per l'asporto, scelta dell'orario di ritiro e invio dell'ordine come messaggio WhatsApp. Include orari, contatti e illustrazione di un forno a legna con una pizza sulla pala. Stile scuro carbone con rosso pomodoro e verde basilico, simile a un sito di ordini online per ristorante o pizzeria d'asporto.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Work+Sans:wght@400;600;700&display=swap">
 <style>
@@ -80,7 +80,7 @@ textarea{min-height:64px;resize:vertical}
 #done.on{display:grid}
 #done pre{white-space:pre-wrap;font:14px/1.45 "Work Sans",sans-serif;background:var(--soft);padding:10px;border-radius:8px;margin:0;overflow-wrap:anywhere}
 .cartbar{display:none}
-.info{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+.info{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 48px}
 .info h3{margin-bottom:10px}
 .hours{width:100%;border-collapse:collapse;font-size:15px}
 .hours td{padding:5px 0;border-bottom:1px solid var(--line)}
@@ -99,7 +99,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
 <nav><div class="wrap">
   <a class="logo" href="#top">Pizzeria Brace</a>
   <a class="l" href="#menu">Menù</a>
-  <a class="l" href="#info">Orari e dove</a>
+  <a class="l" href="#info">Orari e contatti</a>
   <a class="btn" href="#menu">Ordina d'asporto</a>
 </div></nav>
 
@@ -107,8 +107,8 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
   <div class="top">
     <div>
       <h1>Pizza a legna, pronta quando arrivi</h1>
-      <p class="lead">Impasto a 48 ore e forno a 450 gradi in San Frediano, Firenze. Scegli dal menù, indica l'orario di ritiro e mandaci l'ordine su WhatsApp: niente telefonate, niente attese al banco.</p>
-      <div class="acts"><a class="btn" href="#menu">Ordina ora</a><a class="btn ghost" href="#info">Orari e indirizzo</a></div>
+      <p class="lead">Impasto a 48 ore e forno a 450 gradi. Scegli dal menù, indica l'orario di ritiro e mandaci l'ordine su WhatsApp: niente telefonate, niente attese al banco.</p>
+      <div class="acts"><a class="btn" href="#menu">Ordina ora</a><a class="btn ghost" href="#info">Orari e contatti</a></div>
     </div>
     <div class="status" id="status"><b id="st-a">Aperto</b><span id="st-b">Ritiro dalle 19:00</span></div>
   </div>
@@ -126,7 +126,6 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
     <h3>Il tuo ordine</h3>
     <div class="lines" id="lines"></div>
     <div class="tot"><span>Totale</span><span id="tot">0,00 €</span></div>
-    <label for="o-nome">Nome<input id="o-nome" autocomplete="name" placeholder="Per chiamarti al banco"></label>
     <label for="o-ora">Orario di ritiro<select id="o-ora"></select></label>
     <label for="o-note">Note<textarea id="o-note" placeholder="Es. senza cipolla, ben cotta"></textarea></label>
     <p class="err" id="o-err"></p>
@@ -142,12 +141,11 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-betw
 
 <section class="band" id="info" style="background:var(--soft)"><div class="wrap info">
   <div><h3>Orari</h3><table class="hours" id="hours"></table></div>
-  <div><h3>Dove siamo</h3><p>Borgo dei Fornai 8<br>50124 Firenze, quartiere San Frediano</p><p style="margin-top:10px">A 5 minuti a piedi da Piazza del Carmine. Parcheggio bici davanti al locale.</p><a class="btn ghost" style="margin-top:14px" href="https://www.google.com/maps/search/?api=1&query=San+Frediano+Firenze" target="_blank" rel="noopener">Apri in Google Maps</a></div>
   <div><h3>Contatti</h3><p>Telefono: <b style="white-space:nowrap">055 555 0188</b></p><p>WhatsApp: <b style="white-space:nowrap">333 555 0188</b></p><p style="margin-top:10px">Per gruppi oltre 10 persone o feste, scrivici con un giorno di anticipo.</p></div>
 </div></section>
 
 <footer class="band" style="padding-block:26px"><div class="wrap">
-  <span>Pizzeria Brace · Borgo dei Fornai 8, Firenze</span>
+  <span>Pizzeria Brace · Pizza a legna d'asporto</span>
   <span>Sito di esempio realizzato da <a href="../">AlPi Lab</a></span>
 </div></footer>
 
@@ -227,13 +225,13 @@ const Lb=label?label[0].toUpperCase()+label.slice(1):"";
 document.getElementById("o-ora").innerHTML=slots.map(x=>`<option>${Lb} alle ${hm(x)}</option>`).join("");
 
 document.getElementById("o-send").addEventListener("click",()=>{
-  const err=document.getElementById("o-err"),nome=document.getElementById("o-nome").value.trim(),ids=Object.keys(cart);
-  const msg=!ids.length?"Aggiungi almeno un prodotto dal menù.":!nome?"Scrivi il tuo nome, così ti chiamiamo al banco.":"";
+  const err=document.getElementById("o-err"),ids=Object.keys(cart);
+  const msg=!ids.length?"Aggiungi almeno un prodotto dal menù.":"";
   err.textContent=msg;err.classList.toggle("on",!!msg);
-  if(msg){if(ids.length)document.getElementById("o-nome").focus();return}
+  if(msg)return;
   let t=0;const rows=ids.map(id=>{const q=cart[id],it=ITEMS[id];t+=q*it.p;return `${q}× ${it.n} — ${eur(q*it.p)}`});
   const note=document.getElementById("o-note").value.trim();
-  const txt=`Ordine d'asporto\nNome: ${nome}\nRitiro: ${document.getElementById("o-ora").value}\n\n${rows.join("\n")}\n\nTotale: ${eur(t)}${note?"\nNote: "+note:""}`;
+  const txt=`Ordine d'asporto\nRitiro: ${document.getElementById("o-ora").value}\n\n${rows.join("\n")}\n\nTotale: ${eur(t)}${note?"\nNote: "+note:""}`;
   document.getElementById("o-txt").textContent=txt;
   document.getElementById("o-wa").href="https://wa.me/"+PHONE+"?text="+encodeURIComponent(txt);
   document.getElementById("done").classList.add("on");
