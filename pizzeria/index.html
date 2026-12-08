@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pizzeria Brace</title>
+<meta name="claude:search" content="Sito one-page di una pizzeria fittizia con forno a legna: menù completo con prezzi, carrello per l'asporto, scelta dell'orario di ritiro e invio dell'ordine come messaggio WhatsApp. Include orari, indirizzo e illustrazione di un forno a legna con una pizza sulla pala. Stile scuro carbone con rosso pomodoro e verde basilico, simile a un sito di ordini online per ristorante o pizzeria d'asporto.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Work+Sans:wght@400;600;700&display=swap">
+<style>
+/* VOICE occasion: a busy neighbourhood wood-fired pizzeria, warm and quick, built to take orders
+   IDEA the pizzeria's chalkboard menu and the takeaway counter ticket
+   PICTURE a wood-fired oven mouth with glowing embers and a pizza on the peel
+   COLOUR charcoal #1c1a17 field, white ground, tomato #e23d28 actions, basil #2f7d4a support, ember #ffb347 glow
+   TYPE Alfa Slab One display + Work Sans text
+   LAYOUT laptop: title and status across the charcoal band, oven scene beneath; menu left, sticky ticket right; phone: title, scene, menu, bottom cart bar */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#141210);--ink:light-dark(#1c1a17,#f5efe6);--coal:#1c1a17;--tom:light-dark(#d4311d,#ff5a43);--tombg:#e23d28;--bas:light-dark(#2f7d4a,#5cc27e);--mute:light-dark(#5b544c,#b9ae9f);--line:light-dark(#e7e0d6,#3a342e);--soft:light-dark(#f6f2ec,#1f1c19)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Work Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Alfa Slab One",Georgia,serif;font-weight:400;line-height:1.05;letter-spacing:-.01em;text-wrap:balance;margin:0}
+h1{font-size:clamp(38px,6vw,64px)}
+h2{font-size:clamp(28px,3.6vw,40px)}
+h3{font-size:20px}
+p{margin:0}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(32px,5vw,64px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+nav{position:sticky;top:0;z-index:20;background:var(--coal);color:#fff;border-bottom:1px solid #000}
+nav .wrap{display:flex;align-items:center;gap:6px 18px;flex-wrap:wrap;padding:10px max(5vw,16px)}
+.logo{font:22px "Alfa Slab One",serif;text-decoration:none;margin-right:auto;color:#ffb347}
+nav a.l{text-decoration:none;font-weight:600;font-size:15px;padding:8px 2px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:10px;border:0;font:700 16px "Work Sans",sans-serif;cursor:pointer;text-decoration:none;background:var(--tombg);color:#fff;transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.btn.ghost{background:transparent;color:inherit;box-shadow:inset 0 0 0 2px currentColor}
+.btn:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible{outline:3px solid #ffb347;outline-offset:3px}
+nav .btn{min-height:42px;padding:0 16px;font-size:15px}
+.hero{background:var(--coal);color:#f5efe6;padding-bottom:0}
+.hero .top{display:flex;flex-wrap:wrap;gap:16px 40px;align-items:end;justify-content:space-between}
+.hero .lead{font-size:18px;max-width:32em;margin-top:14px;color:#e6dccd}
+.acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px}
+.status{background:#2a2622;border-radius:14px;padding:14px 18px;display:grid;gap:4px;min-width:16em}
+.status b{font-size:18px;display:flex;align-items:center;gap:8px}
+.status b::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--dot,#5cc27e)}
+.status span{color:#cbbfae;font-size:15px}
+.fig{position:relative;height:clamp(230px,30vw,360px);margin-top:26px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.order{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:40px;align-items:start}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin:18px 0 8px;position:sticky;top:62px;background:var(--bg);z-index:5;padding-top:8px}
+.tabs a{flex:none;text-decoration:none;font-weight:600;padding:8px 14px;border-radius:99px;background:var(--soft);font-size:15px}
+.cat{margin-top:28px}
+.cat h3{font-size:24px;margin-bottom:4px;color:var(--tom)}
+.cat>p{color:var(--mute);font-size:15px;margin-bottom:6px}
+.item{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:6px 16px;align-items:center;padding:14px 0;border-bottom:1px dashed var(--line)}
+.item b{font-size:17px}
+.item small{display:block;color:var(--mute);font-size:14px}
+.item .pr{font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
+.tag{font-size:12px;font-weight:700;color:var(--bas);border:1.5px solid currentColor;border-radius:99px;padding:0 7px;margin-left:6px;white-space:nowrap;vertical-align:2px}
+.add{width:44px;height:44px;border-radius:50%;border:0;background:var(--tombg);color:#fff;font:700 24px/1 "Work Sans",sans-serif;cursor:pointer}
+.add.in{background:var(--bas)}
+.ticket{position:sticky;top:76px;background:var(--soft);border-radius:16px;padding:20px;display:grid;gap:14px;border-top:6px solid var(--tombg)}
+.ticket h3{font-size:22px}
+.lines{display:grid;gap:8px;max-height:280px;overflow:auto}
+.ln{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;font-size:15px}
+.qty{display:flex;align-items:center;gap:4px}
+.qty button{width:32px;height:32px;border-radius:8px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:700 17px/1 sans-serif;cursor:pointer}
+.qty span{min-width:1.4em;text-align:center;font-weight:700}
+.ln .pr{white-space:nowrap;font-weight:600}
+.empty{color:var(--mute);font-size:15px}
+.tot{display:flex;justify-content:space-between;font:22px "Alfa Slab One",serif;border-top:2px solid var(--ink);padding-top:10px}
+label{font-weight:600;font-size:15px;display:grid;gap:5px}
+input,select,textarea{font:16px "Work Sans",sans-serif;padding:10px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);width:100%}
+textarea{min-height:64px;resize:vertical}
+.err{color:var(--tom);font-size:14px;display:none}
+.err.on{display:block}
+#done{display:none;background:var(--bg);border-radius:12px;padding:14px;gap:10px;font-size:15px}
+#done.on{display:grid}
+#done pre{white-space:pre-wrap;font:14px/1.45 "Work Sans",sans-serif;background:var(--soft);padding:10px;border-radius:8px;margin:0;overflow-wrap:anywhere}
+.cartbar{display:none}
+.info{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+.info h3{margin-bottom:10px}
+.hours{width:100%;border-collapse:collapse;font-size:15px}
+.hours td{padding:5px 0;border-bottom:1px solid var(--line)}
+.hours td:last-child{text-align:right;white-space:nowrap}
+.hours tr.today td{font-weight:700;color:var(--tom)}
+.demo{font-size:14px;color:var(--mute);margin-top:18px}
+footer{background:var(--coal);color:#e6dccd;font-size:15px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+@media(max-width:900px){.order{grid-template-columns:minmax(0,1fr)}.ticket{position:static}.info{grid-template-columns:minmax(0,1fr)}
+.cartbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--coal);color:#fff;padding:10px max(16px,env(safe-area-inset-left,0px)) calc(10px + env(safe-area-inset-bottom,0px));align-items:center;justify-content:space-between;gap:12px;transform:translateY(110%);transition:transform .2s}
+.cartbar.on{transform:none}body{padding-bottom:72px}}
+@media(max-width:600px){nav a.l{display:none}.status{min-width:0;width:100%}}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+  <a class="logo" href="#top">Pizzeria Brace</a>
+  <a class="l" href="#menu">Menù</a>
+  <a class="l" href="#info">Orari e dove</a>
+  <a class="btn" href="#menu">Ordina d'asporto</a>
+</div></nav>
+
+<header class="hero band" id="top"><div class="wrap">
+  <div class="top">
+    <div>
+      <h1>Pizza a legna, pronta quando arrivi</h1>
+      <p class="lead">Impasto a 48 ore e forno a 450 gradi in San Frediano, Firenze. Scegli dal menù, indica l'orario di ritiro e mandaci l'ordine su WhatsApp: niente telefonate, niente attese al banco.</p>
+      <div class="acts"><a class="btn" href="#menu">Ordina ora</a><a class="btn ghost" href="#info">Orari e indirizzo</a></div>
+    </div>
+    <div class="status" id="status"><b id="st-a">Aperto</b><span id="st-b">Ritiro dalle 19:00</span></div>
+  </div>
+  <div class="fig" aria-hidden="true"><svg id="oven" viewBox="0 0 1200 360" preserveAspectRatio="xMidYMax slice"></svg></div>
+</div></header>
+
+<section class="band" id="menu"><div class="wrap order">
+  <div>
+    <h2>Il menù</h2>
+    <p style="color:var(--mute);margin-top:8px">Tocca + per aggiungere al tuo ordine. Tutte le pizze si possono fare con impasto integrale (+1 €).</p>
+    <div class="tabs" id="tabs"></div>
+    <div id="cats"></div>
+  </div>
+  <aside class="ticket" id="ticket" aria-label="Il tuo ordine">
+    <h3>Il tuo ordine</h3>
+    <div class="lines" id="lines"></div>
+    <div class="tot"><span>Totale</span><span id="tot">0,00 €</span></div>
+    <label for="o-nome">Nome<input id="o-nome" autocomplete="name" placeholder="Per chiamarti al banco"></label>
+    <label for="o-ora">Orario di ritiro<select id="o-ora"></select></label>
+    <label for="o-note">Note<textarea id="o-note" placeholder="Es. senza cipolla, ben cotta"></textarea></label>
+    <p class="err" id="o-err"></p>
+    <button class="btn" id="o-send" type="button">Invia ordine su WhatsApp</button>
+    <div id="done" aria-live="polite">
+      <b>Ordine pronto da inviare</b>
+      <pre id="o-txt"></pre>
+      <a class="btn" id="o-wa" href="#" target="_blank" rel="noopener">Apri WhatsApp</a>
+      <span style="color:var(--mute);font-size:14px">In questa demo il numero è finto: il messaggio non arriva a nessuno.</span>
+    </div>
+  </aside>
+</div></section>
+
+<section class="band" id="info" style="background:var(--soft)"><div class="wrap info">
+  <div><h3>Orari</h3><table class="hours" id="hours"></table></div>
+  <div><h3>Dove siamo</h3><p>Borgo dei Fornai 8<br>50124 Firenze, quartiere San Frediano</p><p style="margin-top:10px">A 5 minuti a piedi da Piazza del Carmine. Parcheggio bici davanti al locale.</p><a class="btn ghost" style="margin-top:14px" href="https://www.google.com/maps/search/?api=1&query=San+Frediano+Firenze" target="_blank" rel="noopener">Apri in Google Maps</a></div>
+  <div><h3>Contatti</h3><p>Telefono: <b style="white-space:nowrap">055 555 0188</b></p><p>WhatsApp: <b style="white-space:nowrap">333 555 0188</b></p><p style="margin-top:10px">Per gruppi oltre 10 persone o feste, scrivici con un giorno di anticipo.</p></div>
+</div></section>
+
+<footer class="band" style="padding-block:26px"><div class="wrap">
+  <span>Pizzeria Brace · Borgo dei Fornai 8, Firenze</span>
+  <span>Sito di esempio realizzato da <a href="../">AlPi Lab</a></span>
+</div></footer>
+
+<div class="cartbar" id="cartbar"><span id="cb-t">0 articoli · 0,00 €</span><a class="btn" href="#ticket">Vedi ordine</a></div>
+
+<script>
+{
+const PHONE="393335550188";
+const MENU=[
+  {id:"rosse",n:"Pizze rosse",d:"Pomodoro San Marzano e fior di latte, cotte a legna in 90 secondi.",it:[
+    ["margherita","Margherita","Pomodoro, fior di latte, basilico, olio evo",7,"veg"],
+    ["marinara","Marinara","Pomodoro, aglio, origano, olio evo",6,"vegan"],
+    ["diavola","Diavola","Pomodoro, fior di latte, salame piccante",8.5],
+    ["capricciosa","Capricciosa","Pomodoro, fior di latte, prosciutto cotto, funghi, carciofi, olive",9.5],
+    ["napoli","Napoli","Pomodoro, fior di latte, acciughe, capperi, origano",8],
+    ["bufala","Bufala e pomodorini","Pomodoro, mozzarella di bufala a crudo, pomodorini, basilico",10,"veg"]]},
+  {id:"bianche",n:"Pizze bianche",d:"Senza pomodoro, con fior di latte.",it:[
+    ["formaggi","Quattro formaggi","Fior di latte, gorgonzola, pecorino toscano, parmigiano",9,"veg"],
+    ["salsiccia","Salsiccia e friarielli","Fior di latte, salsiccia, friarielli, peperoncino",10],
+    ["lardo","Lardo e rosmarino","Fior di latte, lardo di Colonnata, rosmarino, pepe",10],
+    ["fiori","Fiori di zucca","Fior di latte, fiori di zucca, acciughe",9.5],
+    ["tartufo","Crema di tartufo","Fior di latte, crema di tartufo, funghi porcini",12,"veg"]]},
+  {id:"fritti",n:"Fritti",d:"Da mangiare subito, sono più buoni caldi.",it:[
+    ["coccoli","Coccoli fiorentini","Pasta fritta con stracchino e prosciutto crudo, 8 pezzi",7],
+    ["suppli","Supplì","Riso al pomodoro con cuore di mozzarella",2.5,"veg"],
+    ["patatine","Patatine fritte","Porzione grande con sale e rosmarino",4,"vegan"]]},
+  {id:"bevande",n:"Bevande e dolci",d:"",it:[
+    ["birra","Birra artigianale","Bionda toscana, 33 cl",5],
+    ["cola","Coca-Cola","Lattina 33 cl",3],
+    ["acqua","Acqua","Naturale o frizzante, 50 cl",1.5],
+    ["tiramisu","Tiramisù","Fatto in casa, in barattolo",5,"veg"],
+    ["schiacciata","Schiacciata alla fiorentina","Dolce tipico, una fetta",4.5,"veg"]]}
+];
+/* indice 0 = domenica; null = chiuso */
+const HOURS=[[[12,14.5],[18.5,22.5]],null,[[18.5,23]],[[18.5,23]],[[18.5,23]],[[18.5,23.5]],[[12,14.5],[18.5,23.5]]];
+const DAYS=["Domenica","Lunedì","Martedì","Mercoledì","Giovedì","Venerdì","Sabato"];
+const ITEMS={};MENU.forEach(c=>c.it.forEach(([id,n,d,p,t])=>ITEMS[id]={n,p}));
+const eur=v=>v.toFixed(2).replace(".",",")+" €";
+const hm=h=>String(Math.floor(h)).padStart(2,"0")+":"+String(Math.round(h%1*60)).padStart(2,"0");
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let cart={};
+try{cart=JSON.parse(localStorage.getItem("brace-cart")||"{}");for(const k in cart)if(!ITEMS[k])delete cart[k]}catch(_){cart={}}
+const save=()=>{try{localStorage.setItem("brace-cart",JSON.stringify(cart))}catch(_){}};
+
+document.getElementById("tabs").innerHTML=MENU.map(c=>`<a href="#c-${c.id}">${esc(c.n)}</a>`).join("");
+const renderMenu=()=>{document.getElementById("cats").innerHTML=MENU.map(c=>`<div class="cat" id="c-${c.id}"><h3>${esc(c.n)}</h3>${c.d?`<p>${esc(c.d)}</p>`:""}${c.it.map(([id,n,d,p,t])=>`<div class="item"><div><b>${esc(n)}</b>${t?`<span class="tag">${t==="vegan"?"vegana":"vegetariana"}</span>`:""}<small>${esc(d)}</small></div><span class="pr">${eur(p)}</span><button class="add${cart[id]?" in":""}" data-add="${id}" aria-label="Aggiungi ${esc(n)}">${cart[id]?cart[id]:"+"}</button></div>`).join("")}</div>`).join("")};
+
+const render=()=>{
+  renderMenu();
+  const ids=Object.keys(cart);let n=0,t=0;
+  document.getElementById("lines").innerHTML=ids.length?ids.map(id=>{const q=cart[id],it=ITEMS[id];n+=q;t+=q*it.p;return `<div class="ln"><div class="qty"><button data-dec="${id}" aria-label="Togli uno">−</button><span>${q}</span><button data-add="${id}" aria-label="Aggiungi uno">+</button></div><span>${esc(it.n)}</span><span class="pr">${eur(q*it.p)}</span></div>`}).join(""):`<p class="empty">Ancora niente. Aggiungi una pizza dal menù.</p>`;
+  document.getElementById("tot").textContent=eur(t);
+  document.getElementById("cb-t").textContent=n+(n===1?" articolo":" articoli")+" · "+eur(t);
+  document.getElementById("cartbar").classList.toggle("on",n>0);
+  save();
+};
+document.body.addEventListener("click",e=>{
+  const a=e.target.closest("[data-add]"),d=e.target.closest("[data-dec]");
+  if(a){cart[a.dataset.add]=(cart[a.dataset.add]||0)+1;render()}
+  if(d){const k=d.dataset.dec;cart[k]--;if(cart[k]<=0)delete cart[k];render()}
+});
+
+/* orari e stato */
+const now=new Date(),dow=now.getDay(),h=now.getHours()+now.getMinutes()/60;
+document.getElementById("hours").innerHTML=[1,2,3,4,5,6,0].map(d=>`<tr class="${d===dow?"today":""}"><td>${DAYS[d]}${d===dow?" (oggi)":""}</td><td>${HOURS[d]?HOURS[d].map(([a,b])=>hm(a)+"–"+hm(b)).join(", "):"Chiuso"}</td></tr>`).join("");
+const slots=[];let label="";
+for(let k=0;k<7&&!slots.length;k++){
+  const d=(dow+k)%7,sh=HOURS[d];if(!sh)continue;
+  for(const [a,b] of sh)for(let x=a+.5;x<=b-.25;x+=.25){if(k===0&&x<h+.5)continue;slots.push(x)}
+  if(slots.length)label=k===0?"oggi":k===1?"domani":DAYS[d].toLowerCase();
+}
+const open=HOURS[dow]&&HOURS[dow].some(([a,b])=>h>=a&&h<b);
+const sA=document.getElementById("st-a"),sB=document.getElementById("st-b");
+if(open){sA.textContent="Aperto ora";sB.textContent="Primo ritiro alle "+hm(slots[0])}
+else{sA.textContent="Chiuso ora";document.getElementById("status").style.setProperty("--dot","#e23d28");sB.textContent=slots.length?"Ordina già per "+label+", dalle "+hm(slots[0]):"Torna presto"}
+const Lb=label?label[0].toUpperCase()+label.slice(1):"";
+document.getElementById("o-ora").innerHTML=slots.map(x=>`<option>${Lb} alle ${hm(x)}</option>`).join("");
+
+document.getElementById("o-send").addEventListener("click",()=>{
+  const err=document.getElementById("o-err"),nome=document.getElementById("o-nome").value.trim(),ids=Object.keys(cart);
+  const msg=!ids.length?"Aggiungi almeno un prodotto dal menù.":!nome?"Scrivi il tuo nome, così ti chiamiamo al banco.":"";
+  err.textContent=msg;err.classList.toggle("on",!!msg);
+  if(msg){if(ids.length)document.getElementById("o-nome").focus();return}
+  let t=0;const rows=ids.map(id=>{const q=cart[id],it=ITEMS[id];t+=q*it.p;return `${q}× ${it.n} — ${eur(q*it.p)}`});
+  const note=document.getElementById("o-note").value.trim();
+  const txt=`Ordine d'asporto\nNome: ${nome}\nRitiro: ${document.getElementById("o-ora").value}\n\n${rows.join("\n")}\n\nTotale: ${eur(t)}${note?"\nNote: "+note:""}`;
+  document.getElementById("o-txt").textContent=txt;
+  document.getElementById("o-wa").href="https://wa.me/"+PHONE+"?text="+encodeURIComponent(txt);
+  document.getElementById("done").classList.add("on");
+});
+render();
+
+/* illustrazione forno */
+const S=document.getElementById("oven");
+let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+const bricks=[];for(let r=0;r<9;r++)for(let c=-1;c<26;c++){const x=c*50+(r%2?25:0),y=r*40;bricks.push(`<rect x="${x+2}" y="${y+2}" width="46" height="36" rx="3" fill="${["#8a3b26","#7a321f","#93452c"][Math.floor(rnd()*3)]}"/>`)}
+const embers=[...Array(26)].map(()=>`<circle cx="${430+rnd()*340}" cy="${250+rnd()*40}" r="${3+rnd()*6}" fill="${rnd()>.5?"#ffb347":"#ff6a2b"}"/>`).join("");
+const tops=[];for(let i=0;i<9;i++){const a=rnd()*6.28,r=20+rnd()*90;tops.push(`<ellipse cx="${Math.cos(a)*r}" cy="${Math.sin(a)*r*.38}" rx="${16+rnd()*8}" ry="${7+rnd()*3}" fill="#fbf6ea"/>`)}
+for(let i=0;i<6;i++){const a=rnd()*6.28,r=30+rnd()*80;tops.push(`<path d="M0 0q9-10 20 0q-9 8-20 0z" fill="#2f7d4a" transform="translate(${Math.cos(a)*r} ${Math.sin(a)*r*.38}) rotate(${rnd()*360}) scale(1 .5)"/>`)}
+const burns=[...Array(14)].map((_,i)=>{const a=i/14*6.28+rnd()*.3;return `<ellipse cx="${Math.cos(a)*150}" cy="${Math.sin(a)*56}" rx="7" ry="3" fill="#6b3a1a" opacity=".55"/>`}).join("");
+S.innerHTML=`<defs><radialGradient id="fire" cx=".5" cy=".8" r=".7"><stop offset="0" stop-color="#ffcf6b"/><stop offset=".45" stop-color="#ff6a2b"/><stop offset="1" stop-color="#2a0f06"/></radialGradient>
+<linearGradient id="wood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c98a4b"/><stop offset="1" stop-color="#9b6331"/></linearGradient></defs>
+<rect width="1200" height="360" fill="#5e2616"/>${bricks.join("")}
+<path d="M360 360V210a240 200 0 0 1 480 0v150z" fill="#3a1a0e"/><path d="M390 360V215a210 175 0 0 1 420 0v145z" fill="url(#fire)"/>
+${embers}<path d="M470 300q20-60 40-10q15-70 45-5q20-55 40 0q25-60 45 10z" fill="#ffcf6b" opacity=".9"><animate attributeName="opacity" values=".9;.6;.9" dur="1.6s" repeatCount="indefinite"/></path>
+<rect x="0" y="318" width="1200" height="42" fill="#2a2622"/><rect x="0" y="318" width="1200" height="5" fill="#000" opacity=".35"/>
+<g transform="translate(640 310)"><rect x="150" y="-8" width="420" height="16" rx="8" fill="url(#wood)"/><ellipse cx="0" cy="0" rx="185" ry="62" fill="url(#wood)"/><ellipse cx="0" cy="12" rx="185" ry="56" fill="#000" opacity=".18"/>
+<ellipse cx="0" cy="-6" rx="165" ry="60" fill="#e9b26a"/><ellipse cx="0" cy="-6" rx="138" ry="49" fill="#d6311f"/><ellipse cx="-20" cy="-18" rx="90" ry="22" fill="#e8513a" opacity=".6"/>
+<g transform="translate(0 -6)">${burns}${tops.join("")}</g></g>`;
+}
+</script>
+</body>
+</html>
